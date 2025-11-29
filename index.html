@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Calculator</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-image:url(https://vukladach.pp.ua/MyWeb/manual/meduzuna/medugna_arufmetuka/2%20Peroralne%20zastosuvannia/2.files/image016.gif);
+      font-family: Arial, sans-serif;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+    .calculator {
+   border: 1px solid rgb(5, 209, 245);
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 3px 4px 10px rgb(24, 181, 202);
+      width: 280px;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    #display {
+      grid-column: span 4; /* input bhi 4 columns cover karega */
+      height: 50px;
+      font-size: 1.5em;
+      text-align: right;
+      padding: 5px;
+    }
+    button {
+      height: 50px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 5px;
+      background: #e3f1f0;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0f0ca0;
+    }
+    /* Special big button for result */
+    .result-btn {
+      grid-column: span 4;
+    background-color: #3d9fc5;
+      color: #ffffff;
+      font-size: 1.4em;
+    }
+    .result-btn:hover {
+      background: #060472;
+      color: black;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="buttons">
+      <!-- Input moved inside grid -->
+      <input type="text" id="display" disabled>
+      
+      <button onclick="clearDisplay()">Clean</button>
+      <button onclick="appendValue('/')">÷</button>
+      <button onclick="appendValue('*')">×</button>
+      <button onclick="appendValue('-')">−</button>
+      <button onclick="appendValue('+')">+</button>
+      <button onclick="appendValue('1')">1</button>
+      <button onclick="appendValue('2')">2</button>
+      <button onclick="appendValue('3')">3</button>
+      <button onclick="appendValue('4')">4</button>
+      <button onclick="appendValue('5')">5</button>
+      <button onclick="appendValue('6')">6</button>
+      <button onclick="appendValue('7')">7</button>
+      <button onclick="appendValue('8')">8</button>
+      <button onclick="appendValue('9')">9</button>
+      <button onclick="appendValue('0')">0</button>
+      <button onclick="appendValue('.')">.</button>
+      
+      <!-- Big Result Button -->
+      <button class="result-btn" onclick="calculate()">Enter</button>
+    </div>
+  </div>
+
+  <script>
+    function appendValue(value) {
+      document.getElementById("display").value += value;
+    }
+    function clearDisplay() {
+      document.getElementById("display").value = "";
+    }
+    function calculate() {
+      try {
+        let result = eval(document.getElementById("display").value);
+        document.getElementById("display").value = result;
+      } catch {
+        document.getElementById("display").value = "Error";
+      }
+    }
+  </script>
+</body>
+</html>
